@@ -16,7 +16,9 @@ const fetchWakatimeStats = async ({ username, api_domain }) => {
     const { data } = await axios.get(
       `https://${
         api_domain ? api_domain.replace(/\/$/gi, "") : "wakatime.com"
-      }/api/v1/users/${username}/stats?is_including_today=true`,
+      }/api/v1/users/${username}/stats?is_including_today=true${
+        process.env["WAKA_TOKEN"] ? `&api_key=${process.env["WAKA_TOKEN"]}` : ""
+      }`,
     );
 
     return data.data;
